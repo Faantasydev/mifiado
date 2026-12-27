@@ -1,0 +1,107 @@
+@import '../styles/tokens.css';
+
+/* Landing comercial: layout responsive por secciones.
+   Estructura: .landing (full width) > .l-section > .l-container (1100px). */
+.landing {
+  --color-text-2: #555555; /* contraste AA para texto secundario */
+  width: 100%;
+}
+.l-container { max-width: 1100px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.l-section { padding-top: 48px; padding-bottom: 48px; }
+.l-section-alt { background: #f8f9fa; }
+.l-section h2 { font-size: clamp(24px, 3vw, 32px); margin: 0 0 24px; }
+@media (min-width: 768px) {
+  .l-section { padding-top: 80px; padding-bottom: 80px; }
+}
+
+/* Navbar sticky (presentacional) */
+.l-nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border);
+}
+.l-nav-inner {
+  display: flex; justify-content: space-between; align-items: center;
+  min-height: 64px; padding-top: 8px; padding-bottom: 8px;
+}
+.l-nav-actions { display: flex; gap: 8px; align-items: center; }
+.l-logo { font-weight: 800; font-size: 20px; color: var(--color-primary-dark); }
+.l-logo::before { content: 'M'; display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 8px; background: var(--color-primary); color: #fff; margin-right: 8px; }
+
+/* Hero: apilado en móvil, 2 columnas desde tablet */
+.l-hero { background: #ffffff; text-align: center; }
+.l-hero-grid { display: grid; gap: 32px; align-items: center; }
+.l-hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.12; margin: 0 0 16px; }
+.l-hero .sub {
+  font-size: 18px; line-height: 1.6; color: var(--color-text-2);
+  max-width: 60ch; margin: 0 auto 24px;
+}
+.l-ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.l-note { font-size: 13px; color: var(--color-text-2); margin-top: 12px; }
+@media (min-width: 768px) {
+  .l-hero { text-align: left; }
+  .l-hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 48px; }
+  .l-hero .sub { margin-left: 0; margin-right: 0; }
+  .l-ctas { justify-content: flex-start; }
+}
+
+/* Mockup tipo tarjeta de teléfono */
+.l-mock {
+  width: 100%; max-width: 400px; margin: 0 auto; text-align: left;
+  border-radius: 24px; padding: 24px;
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.14);
+}
+@media (min-width: 768px) { .l-mock { transform: rotate(-1deg); } }
+
+/* Grillas */
+.l-grid { display: grid; gap: 16px; }
+@media (min-width: 768px) {
+  .l-grid.cols-3 { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+}
+@media (min-width: 1024px) {
+  .l-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  /* Pasos: en fila horizontal solo en desktop */
+  .l-grid.cols-3.l-steps { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Cards (envuelven el Card compartido; no se altera su implementación) */
+.l-card {
+  border-radius: 16px; padding: 24px; margin-bottom: 0; height: 100%;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+.l-card h3 { margin-top: 0; }
+.l-card p { color: var(--color-text-2); font-size: 15px; line-height: 1.6; }
+
+/* Pasos con número y conector visual en desktop */
+.l-steps { counter-reset: step; position: relative; }
+.l-step::before { counter-increment: step; content: counter(step);
+  display: inline-flex; width: 40px; height: 40px; border-radius: 50%; background: var(--color-primary);
+  color: #fff; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; margin-bottom: 16px; }
+@media (min-width: 1024px) {
+  .l-steps::before {
+    content: ''; position: absolute; top: 44px; left: 12%; right: 12%;
+    border-top: 2px dashed var(--color-border); z-index: 0;
+  }
+  .l-step { position: relative; z-index: 1; }
+}
+
+/* Precio: card destacada centrada, nunca a ancho completo */
+.l-price-wrap { max-width: 480px; margin: 0 auto; }
+.l-badge {
+  display: inline-block; background: var(--color-primary); color: #fff;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  border-radius: 999px; padding: 4px 12px; margin-bottom: 16px;
+}
+.l-price { text-align: center; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.10); }
+.l-price .amount { font-size: clamp(36px, 5vw, 48px); font-weight: 800; margin: 8px 0; }
+
+/* FAQ: 1 columna en móvil, 2 en desktop */
+.l-faq-list { display: grid; gap: 24px; }
+@media (min-width: 1024px) { .l-faq-list { grid-template-columns: 1fr 1fr; gap: 24px 48px; } }
+.l-faq-item h3 { margin: 0 0 4px; }
+.l-faq-item p { color: var(--color-text-2); line-height: 1.6; margin: 0; }
+
+.l-footer { text-align: center; color: var(--color-text-2); font-size: 13px; padding: 32px 0 48px; }
+a.btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }

@@ -1,0 +1,118 @@
+/* Design tokens y cuadrícula (docs/06-design-system.md) */
+:root {
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px;
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px;
+  --color-primary: #15803d; --color-primary-dark: #14532d;
+  --color-bg: #f8fafc; --color-card: #ffffff;
+  --color-text: #0f172a; --color-text-2: #64748b;
+  --color-border: #e2e8f0; --color-danger: #dc2626;
+  --color-warn-bg: #fffbeb; --color-warn-text: #92400e;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --tap: 44px; --btn-h: 48px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: var(--font); background: var(--color-bg); color: var(--color-text); }
+/* #app NO define ancho global: cada entrada (app/landing/admin) define el suyo.
+   Ver docs/06-design-system.md. El shell móvil de 560px es solo del tendero. */
+#app { width: 100%; min-height: 100dvh; }
+.merchant-shell { max-width: 560px; margin: 0 auto; padding: var(--space-4); padding-bottom: var(--space-6); }
+h1 { font-size: 22px; margin: var(--space-2) 0; }
+h2 { font-size: 18px; margin: 0; }
+h3 { font-size: 15px; margin: var(--space-4) 0 var(--space-2); }
+p { margin: var(--space-2) 0; }
+small { color: var(--color-text-2); }
+
+/* Componentes */
+.btn { min-height: var(--btn-h); padding: 0 var(--space-5); border-radius: var(--radius-md);
+  border: 1px solid transparent; font-size: clamp(14px, 4vw, 16px); font-weight: 600; cursor: pointer; white-space: nowrap; }
+.btn-block { width: 100%; }
+.btn-primary { background: var(--color-primary); color: #fff; }
+.btn-secondary { background: var(--color-card); border-color: var(--color-border); color: var(--color-text); }
+.btn-danger { background: #fff; border-color: var(--color-danger); color: var(--color-danger); }
+.btn-ghost { background: transparent; color: var(--color-primary); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+/* Los botones primarios (verdes) no cambian de color al desactivarse:
+   se distinguen por el cursor y por el texto/estado, no por verse pálidos. */
+.btn-primary:disabled { opacity: 1; }
+/* Pie de tarjeta: empuja las acciones al borde inferior para alinearlas
+   con las de las tarjetas vecinas de la misma fila (docs/06). */
+.card-actions { margin-top: auto; }
+.card { display: flex; flex-direction: column; background: var(--color-card); border: 1px solid var(--color-border);
+  border-radius: var(--radius-md); padding: var(--space-4); margin-bottom: var(--space-4); }
+.card[role="button"] { cursor: pointer; }
+.field { display: block; margin-bottom: var(--space-4); }
+.field-label { display: block; font-size: 14px; font-weight: 600; margin-bottom: var(--space-2); }
+.field input, .field select, .search, .modal input, .modal select {
+  min-height: var(--btn-h); width: 100%; padding: 0 var(--space-3);
+  border: 1px solid var(--color-border); border-radius: var(--radius-md);
+  font-size: 16px; background: #fff; }
+.search { margin-bottom: var(--space-4); }
+.modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.5);
+  display: flex; align-items: flex-end; justify-content: center; z-index: 50; }
+/* Entrada única bottom-sheet para modales y hojas: sube desde abajo con fundido. */
+@keyframes slide-up-in { from { transform: translateY(24px); opacity: 0.6; } to { transform: translateY(0); opacity: 1; } }
+.modal { background: #fff; width: 100%; max-width: 560px; max-height: 92dvh; overflow-y: auto;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding: var(--space-5) var(--space-4);
+  scrollbar-width: none; -ms-overflow-style: none; animation: slide-up-in 0.22s ease-out; }
+.modal::-webkit-scrollbar { display: none; }
+.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4); }
+.icon-btn { min-width: var(--tap); min-height: var(--tap); border: none; background: none; font-size: 18px; cursor: pointer; }
+.empty { text-align: center; padding: var(--space-6) var(--space-4); color: var(--color-text-2); }
+.empty-title { font-weight: 600; color: var(--color-text); }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: var(--space-6); z-index: 60;
+  background: var(--color-text); color: #fff; padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md); max-width: 90vw; text-align: center; }
+
+/* Pantallas */
+.hero { background: var(--color-primary); color: #fff; border-radius: var(--radius-lg);
+  padding: var(--space-5) var(--space-4); margin-bottom: var(--space-4); }
+.hero .label { font-size: 13px; opacity: .85; }
+.hero .amount { font-size: 34px; font-weight: 800; margin: var(--space-1) 0; }
+.quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-bottom: var(--space-4); }
+.sync-note { font-size: 12px; color: var(--color-text-2); text-align: center; margin: var(--space-3) 0; }
+.row-between { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); }
+.balance { font-weight: 800; font-size: 17px; }
+.balance.zero { color: var(--color-primary); }
+.tx-row { display: flex; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); }
+.tx-row:last-child { border-bottom: none; }
+.tx-desc { font-size: 13px; color: var(--color-text-2); }
+.reversed { text-decoration: line-through; opacity: .6; }
+.reversal-tag { font-size: 12px; color: var(--color-warn-text); background: var(--color-warn-bg);
+  border-radius: var(--radius-sm); padding: 1px 6px; margin-left: var(--space-2); }
+.check-row { display: flex; align-items: flex-start; gap: var(--space-2); margin-bottom: var(--space-4); font-size: 14px; min-height: var(--tap); cursor: pointer; }
+.check-row input { width: 20px; height: 20px; min-height: 0; padding: 0; margin: 2px 0 0; flex: none; accent-color: var(--color-primary); }
+/* En modales (aviso de privacidad) la etiqueta es de una línea: casilla y texto centrados. */
+.modal .check-row { align-items: center; }
+.modal .check-row input { margin: 0; }
+/* Cajas retráctiles (details/summary): compartidas por landing, app y admin. */
+.optional-box {
+  border: 1px dashed var(--color-border); border-radius: var(--radius-md);
+  padding: 8px 16px; margin: var(--space-4) 0; background: #fbfdff;
+}
+.optional-box summary {
+  cursor: pointer; font-weight: 600; font-size: 14px; color: var(--color-text-2);
+  min-height: 44px; display: flex; align-items: center; list-style-position: inside;
+}
+.optional-box[open] { padding-bottom: 16px; }
+.optional-box .field:last-child { margin-bottom: 0; }
+/* Aviso de privacidad: justo debajo del check y con aire antes del botón. */
+.privacy-box { margin-top: 20px; margin-bottom: 24px; }
+/* Acciones del modal de acceso: separación amplia y toggle centrado con aire. */
+.auth-actions { gap: 16px; margin-top: 24px; }
+.auth-toggle { text-align: center; padding: 4px 0; }
+.auth-toggle .btn { padding-left: 16px; padding-right: 16px; }
+.warn-box { background: var(--color-warn-bg); color: var(--color-warn-text);
+  border-radius: var(--radius-md); padding: var(--space-3); margin-bottom: var(--space-4); font-size: 14px; }
+.stack { display: flex; flex-direction: column; gap: var(--space-3); }
+.pin-wrap { max-width: 320px; margin: 20dvh auto 0; padding: var(--space-4); text-align: center; }
+@media (min-width: 720px) { .modal-backdrop { align-items: center; } .modal { border-radius: var(--radius-lg); } }
+
+/* Impresión / PDF */
+.print-sheet { display: none; }
+@media print {
+  body * { visibility: hidden; }
+  .print-sheet, .print-sheet * { visibility: visible; }
+  .print-sheet { display: block; position: absolute; inset: 0; font-size: 12px; }
+}

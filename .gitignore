@@ -1,0 +1,12 @@
+node_modules/
+dist/
+backups/
+.wrangler/
+.freebuff/
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
